@@ -6,8 +6,8 @@ What is graph apply?
 
 Commands
 
-- graph_apply
-- visualize
+- [graph_apply](https://github.com/amplify-education/terrawrap/blob/master/bin/graph_apply)
+- [visualize](https://github.com/amplify-education/terrawrap/blob/master/bin/visualize)
 
 How does it work?
 
