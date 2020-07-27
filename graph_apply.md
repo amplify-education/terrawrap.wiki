@@ -1,8 +1,8 @@
-# Terrawrap Graph Apply
+# Terrawrap graph_apply
 
-## What is graph apply?
+## What is graph_apply?
 
-- Terrawrap graph apply is a feature added to terrawrap which allows users to recursively apply Terraform directories while maintaining dependency order to avoid apply conflicts.
+- graph_apply is a feature added to terrawrap which allows users to recursively apply Terraform directories while maintaining dependency order to avoid apply conflicts.
 
 ## Commands
 
@@ -11,10 +11,10 @@
 
 ## How does it work?
 
-- Graph apply uses .tf_wrapper files with dependency information to create a graph. The graph is an unweighted directed graph where the nodes are Terraform config directories. Once the graph is created graph apply will then start at the source node of the graph and apply each node in a breath first traversal style order. Any nodes on the same level will be run in parallel and levels are run in series. However, to ensure there are no conflicts, at the start of each node's apply a check is done to make sure all predecessors in the graph have completed their runs. Nodes also notify their successors once complete, to avoid the chance of a node not being run because its predecessor was still in progress.
-- Graph apply is "smart" in that it will recursively discover any dependency information by walking through a directory starting at the given directory.
+- graph_apply uses .tf_wrapper files with dependency information to create a graph. The graph is an unweighted directed graph where the nodes are Terraform config directories. Once the graph is created graph_apply will then start at the source node of the graph and apply each node in a breath first traversal style order. Any nodes on the same level will be run in parallel and levels are run in series. However, to ensure there are no conflicts, at the start of each node's apply a check is done to make sure all predecessors in the graph have completed their runs. Nodes also notify their successors once complete, to avoid the chance of a node not being run because its predecessor was still in progress.
+- graph_apply is "smart" in that it will recursively discover any dependency information by walking through a directory starting at the given directory.
 - Any directory without dependency information will be added to a list to be run in parallel at the end of the graph (similar to nodes on the same level from the root). This can be used to apply massive directories that only depend on a few files. For example, if you have multiple directories which depend on IAM, WAF, S3 and R53, but nothing else, you can add those 4 directories to the graph and run all the remaining directories in parallel without listing those dependencies in every directory. This will also work if no dependency information is present.
-- Graph apply also allows for inherited dependency configurations. For example, if you have a directory which contains all Terraform configs for a specific region, you can put at .tf_wrapper file at the root of that directory, then every sub directory with dependency configuration will inherit the roots dependency information, this eliminates the need to rewrite dependency information for every directory.
+- graph_apply also allows for inherited dependency configurations. For example, if you have a directory which contains all Terraform configs for a specific region, you can put at .tf_wrapper file at the root of that directory, then every sub directory with dependency configuration will inherit the roots dependency information, this eliminates the need to rewrite dependency information for every directory.
 
 ## What are they requirements?
 
@@ -23,7 +23,7 @@
 
 ## What are the limitations?
 
-- Graph apply "doesn't" support single directories. It may work however it is not intended for this use and there already exists a tf command in terrawrap which is used for single directory operations.
+- graph_apply "doesn't" support single directories. It may work however it is not intended for this use and there already exists a tf command in terrawrap which is used for single directory operations.
 
 ## How to add dependency information to .tf_wrapper
 
@@ -51,4 +51,4 @@
     depends_on: []
     ```
 
-## Useful Tips and trouble shooting
+## Useful Tips and troubleshooting
